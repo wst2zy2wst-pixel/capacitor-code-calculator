@@ -1,10 +1,25 @@
+**[Live capacitor code calculator](https://capacitorcode.com/) · [Printable capacitor chart (PDF)](https://capacitorcode.com/capacitor-chart.pdf)**
+
 # Capacitor Code Calculator & Chart
 
-Free online 3-digit & 4-digit capacitor code decoder (pF, nF, µF).
+Decode a three- or four-digit capacitor marking, convert between pF, nF and µF, or combine ideal capacitors. For example, **104 = 100,000 pF = 100 nF = 0.1 µF**. The [71-row table](#capacitor-code-chart) works offline with the rest of this repository.
 
-👉 **Live Tool: [https://capacitorcode.com](https://capacitorcode.com)**
+## Decode a marking
 
-Decode capacitor markings, check tolerance letters, convert between pF, nF and µF, and browse a standard capacitor code chart.
+Run this example in Node.js from the repository directory. No package installation is needed.
+
+```js
+const { decode } = require('./math.js');
+console.log(decode('104K'));
+// { pF: 100000, nF: 100, uF: 0.1, toleranceCode: 'K' }
+console.log(decode('1002F').nF); // 10
+```
+
+Pass a string so leading zeros are preserved. Read the last digit as a multiplier and the preceding digits as the significant figures. For `1002`, multiply 100 by 10² to get 10,000 pF. In this convention, final digits 8 and 9 multiply by 0.01 and 0.1 respectively.
+
+An optional B, C, D, F, G, J, K, M or Z suffix is returned as `toleranceCode`. Without a suffix this field is `null`. The decoder returns `null` for invalid input or a zero significand. Check the part datasheet to confirm the marking convention and tolerance. The code alone does not establish the voltage rating.
+
+Run `node test_math.js` to check every CSV row, round trips and edge cases.
 
 ## Reuse the calculations
 
@@ -20,7 +35,85 @@ console.log(equivalent(values, 'series') / 1000);   // about 68.75 nF
 
 All inputs to `equivalent` must be positive and in the same unit. Parallel capacitances add directly. For a series connection, add the reciprocals and invert the sum. These formulas assume ideal capacitors.
 
-The numeric marking uses two digits and a power of ten in pF. Check `exact` before using a rounded suggestion. Both `toPF` and `marking` can return `null` for out-of-range input.
+The reverse function `marking(pF)` suggests a three-digit code using two significant digits. Check `exact` before using a rounded suggestion. Both `toPF` and `marking` can return `null` for out-of-range input.
+
+## Capacitor code chart
+
+The [CSV](capacitor-chart.csv) uses uF for µF. All values are nominal.
+
+| Code | pF | nF | µF |
+| --- | ---: | ---: | ---: |
+| 100 | 10 | 0.01 | 0.00001 |
+| 120 | 12 | 0.012 | 0.000012 |
+| 150 | 15 | 0.015 | 0.000015 |
+| 180 | 18 | 0.018 | 0.000018 |
+| 220 | 22 | 0.022 | 0.000022 |
+| 270 | 27 | 0.027 | 0.000027 |
+| 330 | 33 | 0.033 | 0.000033 |
+| 390 | 39 | 0.039 | 0.000039 |
+| 470 | 47 | 0.047 | 0.000047 |
+| 560 | 56 | 0.056 | 0.000056 |
+| 680 | 68 | 0.068 | 0.000068 |
+| 820 | 82 | 0.082 | 0.000082 |
+| 101 | 100 | 0.1 | 0.0001 |
+| 121 | 120 | 0.12 | 0.00012 |
+| 151 | 150 | 0.15 | 0.00015 |
+| 181 | 180 | 0.18 | 0.00018 |
+| 221 | 220 | 0.22 | 0.00022 |
+| 271 | 270 | 0.27 | 0.00027 |
+| 331 | 330 | 0.33 | 0.00033 |
+| 391 | 390 | 0.39 | 0.00039 |
+| 471 | 470 | 0.47 | 0.00047 |
+| 561 | 560 | 0.56 | 0.00056 |
+| 681 | 680 | 0.68 | 0.00068 |
+| 821 | 820 | 0.82 | 0.00082 |
+| 102 | 1000 | 1 | 0.001 |
+| 122 | 1200 | 1.2 | 0.0012 |
+| 152 | 1500 | 1.5 | 0.0015 |
+| 182 | 1800 | 1.8 | 0.0018 |
+| 222 | 2200 | 2.2 | 0.0022 |
+| 272 | 2700 | 2.7 | 0.0027 |
+| 332 | 3300 | 3.3 | 0.0033 |
+| 392 | 3900 | 3.9 | 0.0039 |
+| 472 | 4700 | 4.7 | 0.0047 |
+| 562 | 5600 | 5.6 | 0.0056 |
+| 682 | 6800 | 6.8 | 0.0068 |
+| 822 | 8200 | 8.2 | 0.0082 |
+| 103 | 10000 | 10 | 0.01 |
+| 123 | 12000 | 12 | 0.012 |
+| 153 | 15000 | 15 | 0.015 |
+| 183 | 18000 | 18 | 0.018 |
+| 223 | 22000 | 22 | 0.022 |
+| 273 | 27000 | 27 | 0.027 |
+| 333 | 33000 | 33 | 0.033 |
+| 393 | 39000 | 39 | 0.039 |
+| 473 | 47000 | 47 | 0.047 |
+| 563 | 56000 | 56 | 0.056 |
+| 683 | 68000 | 68 | 0.068 |
+| 823 | 82000 | 82 | 0.082 |
+| 104 | 100000 | 100 | 0.1 |
+| 124 | 120000 | 120 | 0.12 |
+| 154 | 150000 | 150 | 0.15 |
+| 184 | 180000 | 180 | 0.18 |
+| 224 | 220000 | 220 | 0.22 |
+| 274 | 270000 | 270 | 0.27 |
+| 334 | 330000 | 330 | 0.33 |
+| 394 | 390000 | 390 | 0.39 |
+| 474 | 470000 | 470 | 0.47 |
+| 564 | 560000 | 560 | 0.56 |
+| 684 | 680000 | 680 | 0.68 |
+| 824 | 820000 | 820 | 0.82 |
+| 105 | 1000000 | 1000 | 1 |
+| 125 | 1200000 | 1200 | 1.2 |
+| 155 | 1500000 | 1500 | 1.5 |
+| 225 | 2200000 | 2200 | 2.2 |
+| 335 | 3300000 | 3300 | 3.3 |
+| 475 | 4700000 | 4700 | 4.7 |
+| 685 | 6800000 | 6800 | 6.8 |
+| 106 | 10000000 | 10000 | 10 |
+| 226 | 22000000 | 22000 | 22 |
+| 476 | 47000000 | 47000 | 47 |
+| 107 | 100000000 | 100000 | 100 |
 
 ## License
 

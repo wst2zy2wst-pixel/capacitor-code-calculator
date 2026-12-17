@@ -9,6 +9,19 @@ const CapMath = (() => {
     const pf = Number(s) * 1000 ** index;
     return pf >= 1e-200 && pf <= 1e200 ? pf : null;
   }
+  // The final digit scales the preceding two or three significant digits in pF.
+  function decode(input) {
+    if (typeof input !== 'string') return null;
+    const match = /^([0-9]{2,3})([0-9])([BCDFGJKMZ]?)$/i.exec(input.trim());
+    if (!match || Number(match[1]) === 0) return null;
+    const last = Number(match[2]);
+    const exponent = last >= 8 ? last - 10 : last;
+    const value = shift => Number(match[1] + 'e' + (exponent + shift));
+    return {
+      pF: value(0), nF: value(-3), uF: value(-6),
+      toleranceCode: match[3].toUpperCase() || null
+    };
+  }
   function marking(pf) {
     if (pf < .1 * (1 - 1e-13) || pf > 990000000 * (1 + 1e-13) || !Number.isFinite(pf)) return null;
     let best;
@@ -30,7 +43,7 @@ const CapMath = (() => {
     const sum = values.reduce((a, b) => a + (series ? 1 / b : b), 0);
     return series ? 1 / sum : sum;
   }
-  return { units, toPF, marking, equivalent };
+  return { units, toPF, decode, marking, equivalent };
 })();
 if (typeof module !== 'undefined') module.exports = CapMath;
 
