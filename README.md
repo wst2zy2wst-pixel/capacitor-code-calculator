@@ -118,3 +118,5 @@ The [CSV](capacitor-chart.csv) uses uF for µF. All values are nominal.
 ## License
 
 The JavaScript formulas and CSV reference table are available under the [MIT license](LICENSE). The website implementation and branding are outside this release.
+
+See also: [Ceramic Capacitor Tolerance Chart & CLI](https://github.com/wst2zy2wst-pixel/ceramic-capacitor-tolerance-chart) to find the minimum and maximum capacitance of a part marked `104K`.
