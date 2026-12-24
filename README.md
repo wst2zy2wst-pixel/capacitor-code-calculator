@@ -6,17 +6,19 @@ Decode a three- or four-digit capacitor marking, convert between pF, nF and µF,
 
 ## Install from GitHub
 
-With Node.js, npm and Git installed, run this in your project directory.
+With Node.js, npm and Git installed, run this in your project directory. On npm 12, `--allow-git=root` allows direct Git dependencies for this command.
 
 ```sh
-npm install github:wst2zy2wst-pixel/capacitor-code-calculator
+npm install --allow-git=root github:wst2zy2wst-pixel/capacitor-code-calculator
 ```
 
 If Git is unavailable, install the archive of the same branch over HTTPS.
 
 ```sh
-npm install https://codeload.github.com/wst2zy2wst-pixel/capacitor-code-calculator/tar.gz/refs/heads/main
+npm install --allow-remote=root https://codeload.github.com/wst2zy2wst-pixel/capacitor-code-calculator/tar.gz/refs/heads/main
 ```
+
+If your npm version does not recognize the `--allow-*` option, omit that option. On npm 12, use the same option when reinstalling dependencies with `npm install` or `npm ci`.
 
 The package has no runtime dependencies. To run the examples directly in a clone of this repository, replace `require('capacitor-code-calculator')` with `require('./math.js')`.
 
