@@ -4,12 +4,26 @@
 
 Decode a three- or four-digit capacitor marking, convert between pF, nF and µF, or combine ideal capacitors. For example, **104 = 100,000 pF = 100 nF = 0.1 µF**. The [71-row table](#capacitor-code-chart) works offline with the rest of this repository.
 
+## Install from GitHub
+
+With Node.js, npm and Git installed, run this in your project directory.
+
+```sh
+npm install github:wst2zy2wst-pixel/capacitor-code-calculator
+```
+
+If Git is unavailable, install the archive of the same branch over HTTPS.
+
+```sh
+npm install https://codeload.github.com/wst2zy2wst-pixel/capacitor-code-calculator/tar.gz/refs/heads/main
+```
+
+The package has no runtime dependencies. To run the examples directly in a clone of this repository, replace `require('capacitor-code-calculator')` with `require('./math.js')`.
+
 ## Decode a marking
 
-Run this example in Node.js from the repository directory. No package installation is needed.
-
 ```js
-const { decode } = require('./math.js');
+const { decode } = require('capacitor-code-calculator');
 console.log(decode('104K'));
 // { pF: 100000, nF: 100, uF: 0.1, toleranceCode: 'K' }
 console.log(decode('1002F').nF); // 10
@@ -19,14 +33,14 @@ Pass a string so leading zeros are preserved. Read the last digit as a multiplie
 
 An optional B, C, D, F, G, J, K, M or Z suffix is returned as `toleranceCode`. Without a suffix this field is `null`. The decoder returns `null` for invalid input or a zero significand. Check the part datasheet to confirm the marking convention and tolerance. The code alone does not establish the voltage rating.
 
-Run `node test_math.js` to check every CSV row, round trips and edge cases.
+From the repository root, run `npm test` or `node test_math.js` to check all 71 CSV rows, round trips and edge cases.
 
 ## Reuse the calculations
 
 [math.js](math.js) works in Node.js without dependencies. [capacitor-chart.csv](capacitor-chart.csv) lists 71 example markings and nominal values. Use the [unit converter and printable chart](https://capacitorcode.com/guides/pf-nf-uf-conversion/) to check a marking or the [series and parallel calculator](https://capacitorcode.com/series-parallel-capacitor-calculator/) to compare the two connections.
 
 ```js
-const { units, toPF, marking, equivalent } = require('./math.js');
+const { units, toPF, marking, equivalent } = require('capacitor-code-calculator');
 const values = [toPF('100', units.indexOf('nF')), toPF('0.22', units.indexOf('µF'))];
 console.log(marking(values[0]).code);              // 104
 console.log(equivalent(values, 'parallel') / 1000); // 320 nF

@@ -1,0 +1,37 @@
+{
+  "name": "capacitor-code-calculator",
+  "version": "1.0.0",
+  "description": "Decode capacitor markings, convert units and calculate series or parallel capacitance without dependencies.",
+  "main": "math.js",
+  "type": "commonjs",
+  "files": [
+    "math.js",
+    "capacitor-chart.csv",
+    "test_math.js",
+    "CITATION.cff"
+  ],
+  "scripts": {
+    "test": "node test_math.js"
+  },
+  "license": "MIT",
+  "author": "CapacitorCode contributors",
+  "homepage": "https://capacitorcode.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wst2zy2wst-pixel/capacitor-code-calculator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wst2zy2wst-pixel/capacitor-code-calculator/issues"
+  },
+  "keywords": [
+    "capacitor",
+    "capacitance",
+    "electronics",
+    "capacitor-code",
+    "picofarad"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
