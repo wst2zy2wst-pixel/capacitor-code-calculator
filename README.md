@@ -4,6 +4,38 @@
 
 Decode a three- or four-digit capacitor marking, convert between pF, nF and µF, or combine ideal capacitors. For example, **104 = 100,000 pF = 100 nF = 0.1 µF**. The [71-row table](#capacitor-code-chart) works offline with the rest of this repository.
 
+## Bench reference
+
+A **472K** part reads **4.7 nF** nominal. A meter reading of 4.30 nF falls inside the K range and below the J minimum of 4.465 nF. See the [472 meter limits and reactance table](https://capacitorcode.com/code/472/) for all three bands.
+
+| Marking | Nominal | Tolerance range | Reactance at 1 kHz | Cutoff with 10 kΩ |
+| --- | ---: | ---: | ---: | ---: |
+| 101K | 100 pF | 90–110 pF | 1.592 MΩ | 159.2 kHz |
+| 102K | 1 nF | 0.9–1.1 nF | 159.2 kΩ | 15.92 kHz |
+| 472K | 4.7 nF | 4.23–5.17 nF | 33.86 kΩ | 3.386 kHz |
+| 103K | 10 nF | 9–11 nF | 15.92 kΩ | 1.592 kHz |
+| 104J | 100 nF | 95–105 nF | 1.592 kΩ | 159.2 Hz |
+| [334J](https://capacitorcode.com/code/334j/) | 330 nF | 313.5–346.5 nF | 482.3 Ω | 48.23 Hz |
+| 474K | 470 nF | 423–517 nF | 338.6 Ω | 33.86 Hz |
+| 105K | 1 µF | 0.9–1.1 µF | 159.2 Ω | 15.92 Hz |
+
+From a clone of this repository, run [bench.js](bench.js) offline with Node.js. Copy the tab-separated output into a spreadsheet.
+
+```sh
+node bench.js 472K 104J 334M
+```
+
+```text
+marking	pF	nF	uF	min_pF	max_pF	Xc_1kHz_ohm	fc_10kOhm_Hz
+472K	4700	4.7	0.0047	4230	5170	33860	3386
+104J	100000	100	0.1	95000	105000	1592	159.2
+334M	330000	330	0.33	264000	396000	482.3	48.23
+```
+
+The script takes three or four digits with an optional J (±5%), K (±10%) or M (±20%) suffix. Bare codes leave the limits blank. Unsupported inputs go to standard error and set exit status 1. Valid rows are still printed. Run `node test_bench.js` to check 71 nominal values across all three bands.
+
+Reactance magnitude uses `1/(2πfC)`. The unloaded RC low-pass cutoff uses `1/(2πRC)`, with the output across the capacitor. Both use nominal capacitance in farads and round to four significant figures. Real measurements depend on bias, frequency, temperature and meter uncertainty. Confirm the marking convention and test conditions in the part datasheet.
+
 ## Install from GitHub
 
 With Node.js, npm and Git installed, run this in your project directory. On npm 12, `--allow-git=root` allows direct Git dependencies for this command.
