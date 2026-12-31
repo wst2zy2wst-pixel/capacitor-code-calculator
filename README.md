@@ -4,6 +4,8 @@
 
 Decode a three- or four-digit capacitor marking, convert between pF, nF and µF, or combine ideal capacitors. For example, **104 = 100,000 pF = 100 nF = 0.1 µF**. The [71-row table](#capacitor-code-chart) works offline with the rest of this repository.
 
+For three-digit markings, the last digit tells you how many zeros to append in pF. The [104 capacitor code](https://capacitorcode.com/code/104/) gives 10 × 10⁴ pF = 100 nF (0.1 µF), while the [472 capacitor code](https://capacitorcode.com/code/472/) gives 47 × 10² pF = 4700 pF (4.7 nF).
+
 ## Bench reference
 
 A **472K** part reads **4.7 nF** nominal. A meter reading of 4.30 nF falls inside the K range and below the J minimum of 4.465 nF. See the [472 meter limits and reactance table](https://capacitorcode.com/code/472/) for all three bands.
